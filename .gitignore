@@ -1,0 +1,9 @@
+# Sicherungen mit persönlichen Daten
+wettkampf-sicherung-*.json
+
+# System- und Editor-Dateien
+Thumbs.db
+.DS_Store
+*.log
+node_modules/
+.claude/settings.local.json
