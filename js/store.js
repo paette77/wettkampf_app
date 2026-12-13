@@ -79,6 +79,9 @@ const Store = {
     s.version = SCHEMA;
     s.profile = Object.assign({}, DEFAULT_PROFILE, s.profile);
     s.races = Array.isArray(s.races) ? s.races : [];
+    // Eigene Vorlagen, rennübergreifend: pack = [{ id, name, items: [{ cat, t }] }]
+    s.templates = Object.assign({ pack: [] }, s.templates);
+    if (!Array.isArray(s.templates.pack)) s.templates.pack = [];
     return s;
   },
   save() { localStorage.setItem(KEY, JSON.stringify(this.state)); },

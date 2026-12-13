@@ -1,5 +1,5 @@
-const CACHE = 'wettkampf-v2';
-const SHELL = ['./', 'index.html', 'css/style.css', 'js/store.js', 'js/app.js', 'manifest.json', 'icon.svg',
+const CACHE = 'wettkampf-v6';
+const SHELL = ['./', 'index.html', 'css/style.css', 'js/store.js', 'js/pack.js', 'js/plan.js', 'js/app.js', 'manifest.json', 'icon.svg',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
 self.addEventListener('activate', e => e.waitUntil(

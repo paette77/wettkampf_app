@@ -17,8 +17,6 @@ const TABS = [
   { key: 'pace', label: 'Pacing' },
 ];
 const SOON = {
-  pack: ['Packliste', 'Kommt in Schritt 2: Vorlage nach Distanz, abhaken, eigene Punkte.'],
-  plan: ['Rennplan', 'Kommt in Schritt 2: Zeitplan rückwärts ab Startzeit, Taktik-Notizen.'],
   fuel: ['Verpflegung', 'Kommt in Schritt 4: Kohlenhydrate, Flüssigkeit und Natrium für Rad und Lauf.'],
   pace: ['Pacing', 'Kommt in Schritt 3: Streckenprofil per GPX oder Handeingabe, Watt- und Pace-Vorgaben.'],
 };
@@ -69,6 +67,8 @@ function viewRace(id, tab) {
   const head = `<div class="page-head"><a class="btn ghost" href="#/" aria-label="Zurück zu den Rennen">←</a>
     <h1 id="raceTitle">${U.esc(r.name || 'Unbenanntes Rennen')}</h1></div>`;
   if (tab === 'info') return viewRaceInfo(r, head);
+  if (tab === 'pack') return viewPack(r, head);
+  if (tab === 'plan') return viewPlan(r, head);
   const s = SOON[tab] || SOON.pack;
   view.innerHTML = head + `<div class="card soon"><b>${s[0]}</b>${s[1]}</div>`;
 }
