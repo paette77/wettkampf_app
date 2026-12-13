@@ -69,6 +69,7 @@ function viewRace(id, tab) {
   if (tab === 'pack') return viewPack(r, head);
   if (tab === 'plan') return viewPlan(r, head);
   if (tab === 'pace') return viewPace(r, head);
+  if (tab === 'fuel') return viewFuel(r, head);
   const s = SOON[tab] || SOON.pack;
   view.innerHTML = head + `<div class="card soon"><b>${s[0]}</b>${s[1]}</div>`;
 }
@@ -154,12 +155,14 @@ function viewProfile() {
     <div class="actions"><button class="btn secondary" id="exp">Daten exportieren</button><button class="btn secondary" id="imp">Daten importieren</button></div>
     <input type="file" id="file" accept="application/json" hidden>
     <p class="muted small" style="margin:0">Alle Daten liegen nur in diesem Browser. Die Sicherung ist eine JSON-Datei mit Profil und Rennen.</p>
-  </div>`;
+  </div>
+  ${diagHtml(p, numField)}`;
+  diagBind(p, viewProfile);
   view.oninput = e => {
     const t = e.target;
     if (t.dataset.p) p[t.dataset.p] = t.value;
     else if (t.dataset.pn) p[t.dataset.pn] = U.parseNum(t.value);
-    else return;
+    else if (!diagInput(p, t)) return;
     Store.save(); updateChip();
   };
   $('#exp').onclick = () => {

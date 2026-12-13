@@ -12,7 +12,7 @@ Ohne Server und ohne Build-Schritt, alle Daten bleiben lokal im Browser (`localS
 - [x] Schritt 1: Grundgerüst, Athletenprofil, Rennen-Liste (anlegen, kopieren, löschen), Sicherung als JSON
 - [x] Schritt 2: Packliste (Vorlage nach Distanz) und Rennplan (Zeitplan rückwärts ab Startzeit, Notizen)
 - [x] Schritt 3: Pacing mit Streckenprofil (Rad: Physikmodell, GPX-Import, Handeingabe; Schwimmen, Wechsel, Lauf mit Pace-Abfall, Gesamtzeit mit Zielzeit-Abgleich, Rennverlauf im Rennplan)
-- [ ] Schritt 4: Verpflegung
+- [x] Schritt 4: Verpflegung (Zielwerte KH/Flüssigkeit/Natrium für Rad und Lauf, eigene Produkte, Zeitplan mit Uhrzeiten, Einkaufsliste, Leistungsdiagnostik-PDF lokal auswerten)
 - [ ] Schritt 5: PWA-Feinschliff
 
 ## Struktur
@@ -22,3 +22,7 @@ Ohne Server und ohne Build-Schritt, alle Daten bleiben lokal im Browser (`localS
 - `js/bike.js` Rad-Physik und GPX-Auswertung, `js/pace.js` Pacing-Ansicht
 - `js/app.js` Router und Ansichten
 - `css/style.css` Layout, Dark Mode
+
+## Drittanbieter
+
+`lib/` enthält pdf.js 3.11.174 (Apache-2.0, siehe `lib/pdfjs-LICENSE.txt`). Es liest Diagnostik-PDFs lokal im Browser, es wird nichts hochgeladen.

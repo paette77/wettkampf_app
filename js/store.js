@@ -82,6 +82,7 @@ const Store = {
     // Eigene Vorlagen, rennübergreifend: pack = [{ id, name, items: [{ cat, t }] }]
     s.templates = Object.assign({ pack: [] }, s.templates);
     if (!Array.isArray(s.templates.pack)) s.templates.pack = [];
+    if (!Array.isArray(s.products)) s.products = [];
     return s;
   },
   save() { localStorage.setItem(KEY, JSON.stringify(this.state)); },
