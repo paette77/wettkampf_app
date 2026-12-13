@@ -11,7 +11,7 @@ Ohne Server und ohne Build-Schritt, alle Daten bleiben lokal im Browser (`localS
 
 - [x] Schritt 1: Grundgerüst, Athletenprofil, Rennen-Liste (anlegen, kopieren, löschen), Sicherung als JSON
 - [x] Schritt 2: Packliste (Vorlage nach Distanz) und Rennplan (Zeitplan rückwärts ab Startzeit, Notizen)
-- [ ] Schritt 3: Pacing mit Streckenprofil (GPX-Import und Handeingabe)
+- [~] Schritt 3: Pacing mit Streckenprofil. Teil 1 (Rad: Physikmodell, GPX-Import, Handeingabe) fertig, Teil 2 (Lauf, Schwimmen, Gesamtzeit) offen
 - [ ] Schritt 4: Verpflegung
 - [ ] Schritt 5: PWA-Feinschliff
 
@@ -19,5 +19,6 @@ Ohne Server und ohne Build-Schritt, alle Daten bleiben lokal im Browser (`localS
 
 - `js/store.js` Datenmodell, Speicherung, Hilfsfunktionen
 - `js/pack.js` Packliste, `js/plan.js` Rennplan
+- `js/bike.js` Rad-Physik und GPX-Auswertung, `js/pace.js` Pacing-Ansicht
 - `js/app.js` Router und Ansichten
 - `css/style.css` Layout, Dark Mode

@@ -18,7 +18,6 @@ const TABS = [
 ];
 const SOON = {
   fuel: ['Verpflegung', 'Kommt in Schritt 4: Kohlenhydrate, Flüssigkeit und Natrium für Rad und Lauf.'],
-  pace: ['Pacing', 'Kommt in Schritt 3: Streckenprofil per GPX oder Handeingabe, Watt- und Pace-Vorgaben.'],
 };
 
 function toast(msg) {
@@ -69,6 +68,7 @@ function viewRace(id, tab) {
   if (tab === 'info') return viewRaceInfo(r, head);
   if (tab === 'pack') return viewPack(r, head);
   if (tab === 'plan') return viewPlan(r, head);
+  if (tab === 'pace') return viewPace(r, head);
   const s = SOON[tab] || SOON.pack;
   view.innerHTML = head + `<div class="card soon"><b>${s[0]}</b>${s[1]}</div>`;
 }
