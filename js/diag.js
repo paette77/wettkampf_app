@@ -142,8 +142,8 @@ function diagHtml(p, numFieldFn) {
   return `<div class="section-title">Leistungsdiagnostik</div>
   <details class="card" id="dgBox" ${_dgOpen || D ? 'open' : ''}><summary><b>Messwerte aus der Diagnostik</b> <span class="muted small">${D ? '· ' + U.esc(D.file || 'Eigene Eingabe') : '· optional'}</span></summary>
     <div class="stack" style="margin-top:10px">
-      <p class="muted small" style="margin:0">Lade das PDF deiner Diagnostik. Es wird nur in deinem Browser gelesen, nichts wird hochgeladen. Die App sucht nach Schwelle, Herzfrequenz, VO₂max, KH-Verwertung und Schweißrate. Prüfe die Werte; bei gescannten PDFs trägst du sie von Hand ein.</p>
-      <div style="display:flex;gap:8px"><button class="btn secondary block" id="dgBtn">PDF laden</button><button class="btn ghost" id="dgClear" ${D ? '' : 'hidden'}>Entfernen</button></div>
+      <p class="muted small" style="margin:0">Importiere das PDF deiner Diagnostik. Es wird nur in deinem Browser gelesen, nichts wird hochgeladen. Die App sucht nach Schwelle, Herzfrequenz, VO₂max, KH-Verwertung und Schweißrate. Prüfe die Werte; bei gescannten PDFs trägst du sie von Hand ein.</p>
+      <div style="display:flex;gap:8px"><button class="btn secondary block" id="dgBtn">PDF importieren</button><button class="btn ghost" id="dgClear" ${D ? '' : 'hidden'}>Entfernen</button></div>
       <input type="file" id="dgFile" accept="application/pdf,.pdf" hidden>
       <p class="small" id="dgInfo" style="margin:0">${D ? `<span class="muted">${U.esc(D.date || '')}${D.found != null ? ` · ${D.found} Werte gefunden` : ''}</span>` : ''}</p>
       <div class="grid2">${DIAG_FIELDS.map(([k, l]) => numFieldFn(`data-dg="${k}"`, l, dv[k] ?? '')).join('')}</div>

@@ -70,7 +70,7 @@ function multiHtml(M, pr, r) {
     </div>
     <p class="muted small" style="margin:0">Richtwerte: Abzug nach dem Rad ${d.brick} %, Pace-Abfall ${d.fade} %. Die Ø-Pace bleibt gleich, der Abfall verteilt sie nur: vorne schneller, hinten langsamer. Mit GPX werden die Höhenmeter automatisch übernommen. Höhenmeter kosten ca. 0,5 s je Meter bergauf, bergab bringt ca. 0,15 s je Meter zurück.</p>
     <div id="mtGpx"></div>
-    <div style="display:flex;gap:8px"><button class="btn secondary block" id="mtGpxBtn">GPX der Laufstrecke laden</button><button class="btn ghost" id="mtGpxClear" ${M.gpx ? '' : 'hidden'}>Entfernen</button></div>
+    <div style="display:flex;gap:8px"><button class="btn secondary block" id="mtGpxBtn">GPX importieren</button><button class="btn ghost" id="mtGpxClear" ${M.gpx ? '' : 'hidden'}>Entfernen</button></div>
     <input type="file" id="mtGpxFile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
     <div id="mtRun"></div>
   </div>
@@ -145,7 +145,7 @@ function multiBind(r, host, onChange) {
       const res = parseGpx(await file.text(), 'auto');
       M.segs = res.segs; M.gpx = { name: file.name, total: res.total, gain: res.gain, loss: res.loss, hasEle: res.hasEle, track: res.track };
       if (res.hasEle) { M.runGain = res.gain; M.runLoss = res.loss; setGain(); }
-      Store.save(); toast('Laufstrecke geladen'); multiGpxRender(r, M, host); multiRender(r, M, host); if (onChange) onChange();
+      Store.save(); toast("Laufstrecke importiert"); multiGpxRender(r, M, host); multiRender(r, M, host); if (onChange) onChange();
     } catch (err) { alert('GPX-Import fehlgeschlagen: ' + err.message); }
     e.target.value = '';
   };

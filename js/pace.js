@@ -26,6 +26,23 @@ function viewPace(r, head) {
   view.innerHTML = head + MH.pre + `
   <div class="section-title">3 · Rad</div>
   <div class="card stack">
+    <div id="pcGpx"></div>
+    <div class="grid2">
+      <div><label>Abschnittslänge beim GPX-Import</label><select data-b="segLen">${options(SEG_LENS, B.segLen)}</select></div>
+      <div style="display:flex;align-items:flex-end;gap:8px"><button class="btn secondary block" id="gpxBtn">GPX importieren</button>
+      <button class="btn ghost" id="gpxClear" ${B.segs.length ? '' : 'hidden'}>Entfernen</button></div>
+    </div>
+    <input type="file" id="gpxFile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+    <details id="segBox" ${B.segs.length && !B.gpx ? 'open' : ''}><summary class="muted">Abschnitte von Hand (${B.segs.length})</summary>
+      <div id="segEmpty" ${B.segs.length ? 'hidden' : ''} style="padding:8px 0"><p class="muted small">Ohne Strecke rechnet die App mit einer flachen Strecke. Lege Abschnitte an, wenn du das Profil kennst, etwa aus dem Athletenhandbuch.</p>
+        <button class="btn secondary" id="segStart">Abschnitte anlegen</button></div>
+      <div id="segTable" ${B.segs.length ? '' : 'hidden'} style="overflow-x:auto"><table class="seg"><thead><tr><th>ab km</th><th>Länge km</th><th>Steigung %</th><th>Gegenwind km/h</th><th>Watt · km/h</th><th></th></tr></thead>
+        <tbody id="segBody">${segRows()}</tbody></table>
+        <div class="actions"><button class="btn secondary" id="segAdd">+ Abschnitt</button></div>
+        <p class="muted small" id="segSum"></p>
+        <p class="muted small">Steigung: Minuszeichen für Gefälle. Gegenwind: plus = Gegenwind, minus = Rückenwind (bei GPX-Abschnitten aus der Windrichtung berechnet).</p></div>
+    </details>
+    <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
     <div class="grid2">
       ${numField('data-b="if"', 'Ziel-IF (Anteil der FTP)', B.if)}
       <div><label>Zielleistung</label><input id="pcTarget" readonly></div>
@@ -45,22 +62,6 @@ function viewPace(r, head) {
     <div id="pcChart"></div>
     <p class="muted small" style="margin:0">Graue Fläche = Höhenprofil (gegenüber der Länge stark überhöht, linke Achse), Linie = Wattvorgabe pro Abschnitt (rechte Achse), gestrichelt = Zielleistung.</p>
     <div id="pcMap"></div>
-    <div id="pcGpx"></div>
-    <div class="grid2">
-      <div><label>Abschnittslänge beim GPX-Import</label><select data-b="segLen">${options(SEG_LENS, B.segLen)}</select></div>
-      <div style="display:flex;align-items:flex-end;gap:8px"><button class="btn secondary block" id="gpxBtn">GPX laden</button>
-      <button class="btn ghost" id="gpxClear" ${B.segs.length ? '' : 'hidden'}>Entfernen</button></div>
-    </div>
-    <input type="file" id="gpxFile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
-    <details id="segBox" ${B.segs.length && !B.gpx ? 'open' : ''}><summary class="muted">Abschnitte von Hand (${B.segs.length})</summary>
-      <div id="segEmpty" ${B.segs.length ? 'hidden' : ''} style="padding:8px 0"><p class="muted small">Ohne Strecke rechnet die App mit einer flachen Strecke. Lege Abschnitte an, wenn du das Profil kennst, etwa aus dem Athletenhandbuch.</p>
-        <button class="btn secondary" id="segStart">Abschnitte anlegen</button></div>
-      <div id="segTable" ${B.segs.length ? '' : 'hidden'} style="overflow-x:auto"><table class="seg"><thead><tr><th>ab km</th><th>Länge km</th><th>Steigung %</th><th>Gegenwind km/h</th><th>Watt · km/h</th><th></th></tr></thead>
-        <tbody id="segBody">${segRows()}</tbody></table>
-        <div class="actions"><button class="btn secondary" id="segAdd">+ Abschnitt</button></div>
-        <p class="muted small" id="segSum"></p>
-        <p class="muted small">Steigung: Minuszeichen für Gefälle. Gegenwind: plus = Gegenwind, minus = Rückenwind (bei GPX-Abschnitten aus der Windrichtung berechnet).</p></div>
-    </details>
   </div>
   ${MH.post}`;
 
@@ -75,7 +76,7 @@ function viewPace(r, head) {
   const renderMap = () => {
     const g = B.gpx, el = $('#pcMap');
     if (!g) { el.innerHTML = ''; return; }
-    if (!g.track) { el.innerHTML = '<p class="muted small" style="margin:0">Für die Karte die GPX-Datei einmal neu laden.</p>'; return; }
+    if (!g.track) { el.innerHTML = '<p class="muted small" style="margin:0">Für die Karte die GPX-Datei einmal neu importieren.</p>'; return; }
     const dots = [['#2563eb', 'bergab über 4 %'], ['#60a5fa', 'bergab 1,5–4 %'], ['#94a3b8', 'flach'], ['#fb923c', 'bergauf 1,5–4 %'], ['#dc2626', 'bergauf über 4 %']];
     el.innerHTML = mapSvg(g.track, B.segs, B.windSpeed, B.windFrom) + `<div class="legend">${dots.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
       <p class="muted small" style="margin:4px 0 0">Zahlen an der Strecke = Kilometer. Der Pfeil unten links zeigt, wohin der Wind weht.</p>`;
