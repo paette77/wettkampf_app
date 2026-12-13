@@ -128,6 +128,13 @@ function viewRaceInfo(r, head) {
 }
 
 /* ---------- Profil ---------- */
+function backupHint() {
+  const t = +localStorage.getItem('wettkampf-app:lastBackup');
+  if (!t) return '<b>Noch keine Sicherung erstellt.</b> Sichere vor dem Rennen einmal.';
+  const d = Math.floor((Date.now() - t) / 864e5);
+  return `Letzte Sicherung: ${d === 0 ? 'heute' : d === 1 ? 'gestern' : 'vor ' + d + ' Tagen'}.`;
+}
+
 function viewProfile() {
   tabs.hidden = true;
   const p = Store.state.profile;
@@ -154,7 +161,7 @@ function viewProfile() {
   <div class="card stack">
     <div class="actions"><button class="btn secondary" id="exp">Daten exportieren</button><button class="btn secondary" id="imp">Daten importieren</button></div>
     <input type="file" id="file" accept="application/json" hidden>
-    <p class="muted small" style="margin:0">Alle Daten liegen nur in diesem Browser. Die Sicherung ist eine JSON-Datei mit Profil und Rennen.</p>
+    <p class="muted small" style="margin:0">Alle Daten liegen nur in diesem Browser. Die Sicherung ist eine JSON-Datei mit Profil und Rennen. ${backupHint()}</p>
   </div>
   ${diagHtml(p, numField)}`;
   diagBind(p, viewProfile);
@@ -169,6 +176,7 @@ function viewProfile() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([Store.exportJson()], { type: 'application/json' }));
     a.download = `wettkampf-sicherung-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    localStorage.setItem('wettkampf-app:lastBackup', String(Date.now())); toast('Sicherung gespeichert');
     URL.revokeObjectURL(a.href);
   };
   $('#imp').onclick = () => $('#file').click();
@@ -193,4 +201,10 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 route();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) toast('Neue Version geladen. App neu öffnen, um sie zu nutzen.'); });
+}
+// Daten möglichst vor automatischem Aufräumen des Browsers schützen
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
