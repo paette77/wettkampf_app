@@ -27,6 +27,9 @@ const U = {
     return new Date(y, m - 1, d).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
   },
   clone: o => JSON.parse(JSON.stringify(o)),
+  // Zahlen mit Komma ("22,5"): iOS verwirft sie in type="number" mit deutscher Tastatur
+  parseNum(v) { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; },
+  fmtNum(n) { return String(n ?? '').replace('.', ','); },
 };
 
 const PRESETS = [

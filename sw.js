@@ -1,6 +1,7 @@
-const CACHE = 'wettkampf-v1';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/store.js', 'js/app.js', 'manifest.json', 'icon.svg'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
+const CACHE = 'wettkampf-v2';
+const SHELL = ['./', 'index.html', 'css/style.css', 'js/store.js', 'js/app.js', 'manifest.json', 'icon.svg',
+  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))));
 // Netzwerk zuerst, offline aus dem Cache
