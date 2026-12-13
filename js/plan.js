@@ -48,7 +48,7 @@ function viewPlan(r, head) {
     <p class="muted small" style="margin:8px 0 0">Die Zeiten rechnen sich aus der Startzeit. Ändert sich der Start, verschiebt sich der ganze Plan.</p>
   </div>
   <div class="section-title">Rennverlauf</div>
-  <div class="card soon" style="padding:16px"><b style="font-size:1rem">Zeiten pro Abschnitt</b>Kommen mit dem Pacing (Schritt 3): Schwimmen, Wechsel, Rad, Lauf und Zielzeit mit Uhrzeiten.</div>
+  ${raceFlowHtml(r, sm)}
   <div class="section-title">Taktik und Notizen</div>
   <div class="card stack">${notes}</div>
   <div class="actions noprint"><button class="btn secondary" id="plReset">Zeitplan zurücksetzen</button><button class="btn secondary" id="plPrint">Drucken</button></div>`;
@@ -79,4 +79,16 @@ function viewPlan(r, head) {
     }
   };
   $('#plPrint').onclick = () => window.print();
+}
+
+// Rennverlauf mit Uhrzeiten aus dem Pacing (r.pace.result)
+function raceFlowHtml(r, sm) {
+  const R = r.pace && r.pace.result;
+  if (!R) return '<div class="card soon" style="padding:16px"><b style="font-size:1rem">Zeiten pro Abschnitt</b>Erscheinen, sobald im Tab „Pacing“ Rad, Schwimmen und Lauf berechnet sind.</div>';
+  let t = sm * 60; const rows = [['Schwimmen', R.swim], ['T1', R.t1], ['Rad', R.bike], ['T2', R.t2], ['Lauf', R.run]].map(([n, s]) => {
+    const a = t; t += s;
+    return `<tr><td><b>${n}</b></td><td>${clockOf(a / 60)}</td><td>${clockOf(t / 60)}</td><td>${U.fmtTime(s, s >= 3600)}</td></tr>`;
+  }).join('');
+  return `<div class="card"><div style="overflow-x:auto"><table class="seg"><thead><tr><th></th><th>von</th><th>bis</th><th>Dauer</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted small" style="margin:8px 0 0">Ziel um ca. <b>${clockOf(t / 60)}</b> Uhr, Gesamtzeit ${U.fmtTime(R.total, true)}. Änderungen im Tab „Pacing“.</p></div>`;
 }

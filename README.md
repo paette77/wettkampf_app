@@ -11,7 +11,7 @@ Ohne Server und ohne Build-Schritt, alle Daten bleiben lokal im Browser (`localS
 
 - [x] Schritt 1: Grundgerüst, Athletenprofil, Rennen-Liste (anlegen, kopieren, löschen), Sicherung als JSON
 - [x] Schritt 2: Packliste (Vorlage nach Distanz) und Rennplan (Zeitplan rückwärts ab Startzeit, Notizen)
-- [~] Schritt 3: Pacing mit Streckenprofil. Teil 1 (Rad: Physikmodell, GPX-Import, Handeingabe) fertig, Teil 2 (Lauf, Schwimmen, Gesamtzeit) offen
+- [x] Schritt 3: Pacing mit Streckenprofil (Rad: Physikmodell, GPX-Import, Handeingabe; Schwimmen, Wechsel, Lauf mit Pace-Abfall, Gesamtzeit mit Zielzeit-Abgleich, Rennverlauf im Rennplan)
 - [ ] Schritt 4: Verpflegung
 - [ ] Schritt 5: PWA-Feinschliff
 

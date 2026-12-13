@@ -1,4 +1,4 @@
-/* Pacing: Rad (Teil 1). Lauf, Schwimmen und Gesamtzeit folgen. */
+/* Pacing: Rad (Teil 1). Schwimmen, Wechsel, Lauf, Gesamtzeit in total.js */
 const WIND_DIRS = [['Norden', 0], ['Nordosten', 45], ['Osten', 90], ['Südosten', 135], ['Süden', 180], ['Südwesten', 225], ['Westen', 270], ['Nordwesten', 315]];
 const SEG_LENS = [['auto', 'Automatisch'], [250, '250 m'], [500, '500 m'], [1000, '1 km'], [2000, '2 km']];
 const fmtN = (n, d = 1) => U.fmtNum((Math.round(n * 10 ** d) / 10 ** d).toFixed(d));
@@ -10,7 +10,7 @@ function bikeState(r) {
 }
 
 function viewPace(r, head) {
-  const B = bikeState(r), pr = Store.state.profile;
+  const B = bikeState(r), M = multiState(r), pr = Store.state.profile;
   const mass = (pr.weight || 0) + (pr.bikeMass || 0);
 
   const options = (list, cur) => list.map(([v, l]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${l}</option>`).join('');
@@ -22,8 +22,9 @@ function viewPace(r, head) {
       <td data-out="${i}" class="small"></td>
       <td><button class="btn ghost" data-sdel="${i}" aria-label="Abschnitt löschen">✕</button></td></tr>`).join('');
 
-  view.innerHTML = head + `
-  <div class="section-title">Rad</div>
+  const MH = multiHtml(M, pr, r);
+  view.innerHTML = head + MH.pre + `
+  <div class="section-title">3 · Rad</div>
   <div class="card stack">
     <div class="grid2">
       ${numField('data-b="if"', 'Ziel-IF (Anteil der FTP)', B.if)}
@@ -38,13 +39,9 @@ function viewPace(r, head) {
       <div><label>Wind kommt aus</label><select data-b="windFrom">${options(WIND_DIRS.map(([n, d]) => [d, n]), B.windFrom)}</select></div>
     </div>
     <p class="muted small" id="pcAth" style="margin:0"></p>
-  </div>
-
-  <div class="section-title">Ergebnis Rad</div>
-  <div class="card" id="pcRes"></div>
-
-  <div class="section-title">Strecke</div>
-  <div class="card stack">
+    <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
+    <div id="pcRes"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
     <div id="pcChart"></div>
     <p class="muted small" style="margin:0">Graue Fläche = Höhenprofil (gegenüber der Länge stark überhöht, linke Achse), Linie = Wattvorgabe pro Abschnitt (rechte Achse), gestrichelt = Zielleistung.</p>
     <div id="pcMap"></div>
@@ -65,7 +62,7 @@ function viewPace(r, head) {
         <p class="muted small">Steigung: Minuszeichen für Gefälle. Gegenwind: plus = Gegenwind, minus = Rückenwind (bei GPX-Abschnitten aus der Windrichtung berechnet).</p></div>
     </details>
   </div>
-  <div class="card soon"><b style="font-size:1rem">Noch offen</b>Lauf, Schwimmen, Wechsel und Gesamtzeit mit Zielzeit-Abgleich folgen im nächsten Teil.</div>`;
+  ${MH.post}`;
 
   const sim = () => {
     const segs = B.segs.length ? B.segs : [{ km: r.bike || 0, grade: 0, wind: 0, brg: null }];
@@ -83,7 +80,8 @@ function viewPace(r, head) {
     el.innerHTML = mapSvg(g.track, B.segs, B.windSpeed, B.windFrom) + `<div class="legend">${dots.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
       <p class="muted small" style="margin:4px 0 0">Zahlen an der Strecke = Kilometer. Der Pfeil unten links zeigt, wohin der Wind weht.</p>`;
   };
-  const refresh = () => {
+  const refreshBike = () => {
+    delete B.result;
     const tgt = Math.round(pr.ftp * B.if);
     $('#pcTarget').value = pr.ftp ? `${tgt} W` : 'FTP fehlt';
     $('#pcAth').innerHTML = `Rechnet mit FTP ${pr.ftp} W, ${fmtN(mass)} kg inkl. Rad, CdA ${U.fmtNum(pr.cda)}, Crr ${U.fmtNum(pr.crr)}. <a href="#/profile">Im Profil ändern</a>`;
@@ -114,14 +112,17 @@ function viewPace(r, head) {
     const sd = $('#setDist'); if (sd) sd.onclick = () => { r.bike = Math.round(g.total / 100) / 10; r.preset = 'custom'; Store.save(); toast('Raddistanz angepasst'); refresh(); };
   };
 
+  const mtHost = view;
+  const refresh = () => { refreshBike(); multiRender(r, M, mtHost); };
+  const mh = multiBind(r, mtHost);
   const change = () => { Store.save(); refresh(); };
   view.oninput = e => {
-    const t = e.target;
+    const t = e.target; mh(e);
     if (t.dataset.b && t.tagName !== 'SELECT') { B[t.dataset.b] = U.parseNum(t.value); change(); }
     else if (t.dataset.si !== undefined) { B.segs[+t.dataset.si][t.dataset.sf] = U.parseNum(t.value); change(); }
   };
   view.onchange = e => {
-    const t = e.target;
+    const t = e.target; mh(e);
     if (t.dataset.b && t.tagName === 'SELECT') { const v = t.value; B[t.dataset.b] = t.dataset.b === 'strategy' || t.dataset.b === 'segLen' && v === 'auto' ? v : parseFloat(v); change(); }
   };
   const redrawSegs = () => { $('#segBody').innerHTML = segRows(); $('#segTable').hidden = !B.segs.length; $('#segEmpty').hidden = !!B.segs.length; $('#gpxClear').hidden = !B.segs.length; change(); };
