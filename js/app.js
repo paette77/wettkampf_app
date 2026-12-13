@@ -85,7 +85,7 @@ function viewRaceInfo(r, head) {
       <div><label>Datum</label><input type="date" data-f="date" value="${U.esc(r.date)}"></div>
       <div><label>Startzeit</label><input type="time" data-f="start" value="${U.esc(r.start)}"></div>
     </div>
-    <div><label>Zielzeit (h:mm:ss, optional)</label><input data-f="goal" value="${U.esc(r.goal)}" placeholder="5:30:00" inputmode="numeric"></div>
+    <div><label>Zielzeit (h:mm:ss, optional)</label><input data-f="goal" value="${U.esc(r.goal)}" placeholder="5:30:00" inputmode="text"></div>
   </div>
   <div class="section-title">Distanz</div>
   <div class="card stack">
