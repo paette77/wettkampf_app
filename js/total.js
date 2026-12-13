@@ -38,26 +38,26 @@ function multiHtml(M, pr, r) {
   <div class="section-title">1 · Schwimmen</div>
   <div class="card stack">
     <div class="grid2">
-      <div><label>Pace min:s / 100 m</label><input data-m="swimPace" inputmode="text" value="${U.esc(M.swimPace)}" placeholder="${U.esc(pr.swimPace)} (Profil)"></div>
+      <div><label>Pace (Min : Sek / 100 m)</label>${timeSel('data-m="swimPace"', M.swimPace, 'ms', pr.swimPace)}</div>
       <div><label>Neoprenanzug</label><select data-m="neo"><option value="1" ${M.neo ? 'selected' : ''}>Ja (ca. 4 % schneller)</option><option value="0" ${M.neo ? '' : 'selected'}>Nein</option></select></div>
     </div>
     <p class="muted small" style="margin:0" id="mtSwim"></p>
   </div>
   <div class="section-title">2 · Wechsel T1</div>
   <div class="card stack">
-    <div><label>T1 Schwimmen → Rad (m:ss)</label><input data-m="t1" inputmode="text" value="${U.esc(M.t1)}"></div>
+    <div><label>T1 Schwimmen → Rad (Min : Sek)</label>${timeSel('data-m="t1"', M.t1, 'ms')}</div>
     <p class="muted small" style="margin:0">Richtwert für diese Distanz: ${U.fmtTime(d.t1)}. Lange Wege zur Wechselzone oder Neo ausziehen kosten mehr.</p>
   </div>`;
   const post = `
   <div class="section-title">4 · Wechsel T2</div>
   <div class="card stack">
-    <div><label>T2 Rad → Lauf (m:ss)</label><input data-m="t2" inputmode="text" value="${U.esc(M.t2)}"></div>
+    <div><label>T2 Rad → Lauf (Min : Sek)</label>${timeSel('data-m="t2"', M.t2, 'ms')}</div>
     <p class="muted small" style="margin:0">Richtwert für diese Distanz: ${U.fmtTime(d.t2)}.</p>
   </div>
   <div class="section-title">5 · Lauf</div>
   <div class="card stack">
     <div class="grid2">
-      <div><label>Pace min:s / km (frisch, flach)</label><input data-m="runPace" inputmode="text" value="${U.esc(M.runPace)}" placeholder="${U.esc(pr.runPace)} (Profil)"></div>
+      <div><label>Pace (Min : Sek / km, frisch, flach)</label>${timeSel('data-m="runPace"', M.runPace, 'ms', pr.runPace)}</div>
       <div>${numField('data-m="brick"', 'Abzug nach dem Rad (%)', M.brick)}</div>
     </div>
     <div class="grid2">

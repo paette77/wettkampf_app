@@ -185,3 +185,6 @@ details summary { cursor: pointer; padding: 4px 0; }
   .noprint, .add-row { display: none !important; }
   .tl-row input, .card textarea { border: 0; padding: 0; }
  .tabbar, .topbar, .actions { display: none; } body { background: #fff; color: #000; } }
+
+.tsel { display: flex; align-items: center; gap: 4px; }
+.tsel select { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 4px; }

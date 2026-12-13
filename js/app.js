@@ -85,7 +85,7 @@ function viewRaceInfo(r, head) {
       <div><label>Datum</label><input type="date" data-f="date" value="${U.esc(r.date)}"></div>
       <div><label>Startzeit</label><input type="time" data-f="start" value="${U.esc(r.start)}"></div>
     </div>
-    <div><label>Zielzeit (h:mm:ss, optional)</label><input data-f="goal" value="${U.esc(r.goal)}" placeholder="5:30:00" inputmode="text"></div>
+    <div><label>Zielzeit (Std : Min : Sek, optional)</label>${timeSel('data-f="goal"', r.goal, 'hms')}</div>
   </div>
   <div class="section-title">Distanz</div>
   <div class="card stack">
@@ -150,7 +150,7 @@ function viewProfile() {
   </div>
   <div class="section-title">Tempo-Basiswerte</div>
   <div class="card grid2">
-    ${txt('swimPace', 'Schwimmen min:s / 100 m')}${txt('runPace', 'Laufen min:s / km (flach)')}
+    <div><label>Schwimmen (Min : Sek / 100 m)</label>${timeSel('data-p="swimPace"', p.swimPace, 'ms')}</div><div><label>Laufen (Min : Sek / km, flach)</label>${timeSel('data-p="runPace"', p.runPace, 'ms')}</div>
   </div>
   <div class="section-title">Rad-Physik</div>
   <div class="card stack">

@@ -112,3 +112,24 @@ const Store = {
   },
 };
 Store.load();
+
+/* Zeitfelder als Auswahlräder (scrollbar wie beim Rennplan): hms = Std:Min:Sek, ms = Min:Sek.
+   Der Wert steckt in einem versteckten Eingabefeld mit den übergebenen Attributen. */
+function timeSel(attrs, value, mode, dflt) {
+  const sec = U.parseTime(value) || U.parseTime(dflt) || 0;
+  const h = Math.floor(sec / 3600), m = mode === 'hms' ? Math.floor(sec % 3600 / 60) : Math.floor(sec / 60), sc = sec % 60;
+  const opts = (n, cur) => Array.from({ length: n }, (_, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${String(i).padStart(2, '0')}</option>`).join('');
+  const unit = t => `<span class="muted small">${t}</span>`;
+  return `<div class="tsel" data-mode="${mode}"><input type="hidden" ${attrs} value="${U.esc(value)}">
+    ${mode === 'hms' ? `<select data-tp="h" aria-label="Stunden">${opts(24, h)}</select>${unit('h')}` : ''}
+    <select data-tp="m" aria-label="Minuten">${opts(60, mode === 'hms' ? m : Math.min(m, 59))}</select>${unit('min')}
+    <select data-tp="s" aria-label="Sekunden">${opts(60, sc)}</select>${unit('s')}</div>`;
+}
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.dataset || !t.dataset.tp) return;
+  const box = t.closest('.tsel'), hid = box.querySelector('input[type=hidden]');
+  const v = k => +(box.querySelector(`[data-tp="${k}"]`) || { value: 0 }).value, p2 = n => String(n).padStart(2, '0');
+  const h = v('h'), m = v('m'), sc = v('s');
+  hid.value = !h && !m && !sc ? '' : box.dataset.mode === 'hms' ? `${h}:${p2(m)}:${p2(sc)}` : `${m}:${p2(sc)}`;
+  hid.dispatchEvent(new Event('input', { bubbles: true }));
+});
